@@ -1,0 +1,138 @@
+// VOWEL THIEF — boot and screens. The game moves between three screens: the
+// how-to-play title, the round itself, and the round end. ?shot=howto|play|
+// complete|end (with &seed=N) stages that scene instead of running the game,
+// paints it twice and sets window.__shotReady for a screenshot.
+// ?seed=N fixes the dealt round; without it the round is dealt at random.
+import { createRound, placeVowel, useHint, useScavenge, selectNextBlank, selectPrevBlank, advanceWord } from './board.js';
+import { renderPlay, renderEnd, showScreen, SCREEN_HOWTO, SCREEN_PLAY, SCREEN_END } from './render.js';
+import { createInput, wireButtons } from './input.js';
+import { createSounds } from './audio.js';
+import { stageShot } from './shots.js';
+
+const params = new URLSearchParams(window.location.search);
+const shot = params.get('shot');
+const seedParam = Number.parseInt(params.get('seed') ?? '', 10);
+const seed = Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() * 4294967296);
+const status = document.getElementById('status');
+
+function announce(message) {
+  status.textContent = message;
+}
+
+/** Paint the how-to-play screen's example skeleton (COMPUTER with its vowels out). */
+function paintHowtoExample() {
+  const box = document.getElementById('howto-skeleton');
+  box.innerHTML = '';
+  for (const ch of 'C_MPUT_R') {
+    const tile = document.createElement('div');
+    tile.className = 'slot' + (ch === '_' ? ' blank' : ' consonant');
+    tile.textContent = ch === '_' ? '·' : ch;
+    box.appendChild(tile);
+  }
+}
+
+function runShot(name) {
+  const { round, screen } = stageShot(name, seed);
+  paintHowtoExample();
+  let painted = 0;
+  function paint() {
+    if (screen === SCREEN_HOWTO) showScreen(SCREEN_HOWTO);
+    else if (screen === SCREEN_END) {
+      renderEnd(round);
+      showScreen(SCREEN_END);
+    } else {
+      renderPlay(round);
+      showScreen(SCREEN_PLAY);
+    }
+    painted += 1;
+    if (painted < 2) requestAnimationFrame(paint);
+    else window.__shotReady = true;
+  }
+  window.__vowelThief = { round, screen };
+  requestAnimationFrame(paint);
+}
+
+function runGame() {
+  const sounds = createSounds();
+  let round = createRound(seed);
+  let screen = SCREEN_HOWTO;
+  let celebrateTimer = 0;
+
+  function repaint() {
+    if (screen === SCREEN_PLAY) renderPlay(round);
+    else if (screen === SCREEN_END) renderEnd(round);
+    showScreen(screen);
+  }
+
+  function startRound() {
+    round = createRound(Math.floor(Math.random() * 4294967296));
+    screen = SCREEN_PLAY;
+    announce('Playing. Restore the stolen vowels.');
+    repaint();
+  }
+
+  function endRound() {
+    screen = SCREEN_END;
+    announce(`Round over. Score ${round.score}. ${round.solved.length} of 10 words restored.`);
+    repaint();
+  }
+
+  window.__vowelThief = {
+    get round() { return round; },
+    get screen() { return screen; },
+    place(vowel) {
+      const result = placeVowel(round, vowel);
+      if (result === 'correct') sounds.lock();
+      else if (result === 'wrong') sounds.jam();
+      if (round.messageKind === 'win') {
+        sounds.fanfare();
+        clearTimeout(celebrateTimer);
+        celebrateTimer = setTimeout(() => {
+          if (round.justCompleted) {
+            advanceWord(round);
+            if (round.finished) endRound();
+            else repaint();
+          }
+        }, 1600);
+      }
+      if (round.finished) endRound();
+      else repaint();
+    },
+  };
+
+  const input = createInput({
+    place: (vowel) => window.__vowelThief.place(vowel),
+    nextBlank: () => { if (screen === SCREEN_PLAY) { selectNextBlank(round); repaint(); } },
+    prevBlank: () => { if (screen === SCREEN_PLAY) { selectPrevBlank(round); repaint(); } },
+    hint: () => {
+      if (screen !== SCREEN_PLAY) return;
+      if (useHint(round)) sounds.click();
+      if (round.justCompleted) {
+        clearTimeout(celebrateTimer);
+        celebrateTimer = setTimeout(() => { advanceWord(round); if (round.finished) endRound(); else repaint(); }, 1600);
+      }
+      repaint();
+    },
+    scavenge: () => {
+      if (screen !== SCREEN_PLAY) return;
+      useScavenge(round);
+      sounds.click();
+      repaint();
+    },
+    confirm: () => {
+      if (screen === SCREEN_HOWTO || screen === SCREEN_END) startRound();
+    },
+  });
+  wireButtons({
+    confirm: () => { if (screen === SCREEN_HOWTO || screen === SCREEN_END) startRound(); },
+    hint: () => { if (screen === SCREEN_PLAY) { useHint(round); repaint(); } },
+    scavenge: () => { if (screen === SCREEN_PLAY) { useScavenge(round); repaint(); } },
+  });
+
+  paintHowtoExample();
+  announce('Vowel Thief. Press Enter or click Start to play.');
+  repaint();
+}
+
+if (shot) runShot(shot);
+else runGame();

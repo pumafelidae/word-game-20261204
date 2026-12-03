@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Thief — restore the stolen vowels</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOW TO PLAY / TITLE -->
+  <section id="screen-howto" class="screen active">
+    <div class="title-lantern">🏮</div>
+    <h1>VOWEL THIEF</h1>
+    <p class="tagline">Someone stole every vowel. Steal them back — one letter at a time.</p>
+    <div id="howto-skeleton" class="skeleton demo"></div>
+    <p class="howto-example">C_MPUT_R &nbsp;→&nbsp; <b>COMPUTER</b> &nbsp;·&nbsp; the thief left only the consonants.</p>
+    <div class="rules">
+      <div class="rule"><b>1 · RESTORE</b><span>Click a vowel tile or press <b>A E I O U</b> to fill the glowing blank. ← → move between blanks.</span></div>
+      <div class="rule"><b>2 · THE PURSE</b><span>Every vowel costs <b>1 ◈</b> from your purse. Finish a word and the thief refunds them — plus a bonus for long words.</span></div>
+      <div class="rule"><b>3 · JAMMED LOCKS</b><span>A wrong vowel is <b>lost</b>, your streak resets, and the lock shakes red. Streaks multiply your points.</span></div>
+      <div class="rule"><b>4 · NEVER STUCK</b><span><b>SCAVENGE [S]</b> trades streak (or score) for +2 vowels · <b>HINT [H]</b> reveals a letter for 3 ◈ · a free vowel drips in every 4 correct placements.</span></div>
+      <div class="rule"><b>★ GOAL</b><span>Restore all <b>10 words</b> in the round. Long words pay best. Rank S needs 1600+ points.</span></div>
+    </div>
+    <button id="btn-start" class="big-btn">▶ &nbsp;START THE HEIST — press ENTER</button>
+    <p class="foot">A complete word game in one round · keyboard + mouse · no network, no account</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen">
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">VOWEL PURSE</span><span id="hud-purse" class="hud-value gold">◈ 12</span></div>
+      <div class="hud-item"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value flame">· 0</span></div>
+      <div class="hud-item"><span class="hud-label">ROUND</span><span id="hud-word" class="hud-value">WORD 1 / 10</span></div>
+    </header>
+    <div class="play-grid">
+      <main class="board">
+        <div id="message" class="message info">Restore the stolen vowels — click a vowel or press A E I O U.</div>
+        <div id="skeleton" class="skeleton"></div>
+        <p id="clue" class="clue"></p>
+        <div id="vowels" class="vowels"></div>
+        <div class="actions">
+          <button id="btn-scavenge" class="action-btn">⛏ SCAVENGE</button>
+          <button id="btn-hint" class="action-btn">💡 HINT</button>
+        </div>
+        <p class="controls">Keys: A E I O U place a vowel · ← → pick a blank · S scavenge · H hint</p>
+      </main>
+      <aside class="side">
+        <h2 id="solved-count">SOLVED 0 / 10</h2>
+        <ul id="solved-list"></ul>
+        <p id="best-word" class="best">BEST WORD: —</p>
+        <div class="purse-note">◈ Each vowel costs 1.<br>Finish a word → refund + bonus.<br>Every 4th correct vowel drips +1 free.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ROUND END -->
+  <section id="screen-end" class="screen">
+    <div class="title-lantern">🏮</div>
+    <h1>ROUND COMPLETE!</h1>
+    <p class="tagline">The vowels are home. The thief tips his hat and vanishes into the night.</p>
+    <div class="end-rank"><span class="rank-label">RANK</span><span id="end-rank" class="rank-value">S</span></div>
+    <div class="end-stats">
+      <div class="end-stat"><span class="hud-label">FINAL SCORE</span><span id="end-score" class="hud-value big">0</span></div>
+      <div class="end-stat"><span class="hud-label">WORDS RESTORED</span><span id="end-solved" class="hud-value big">0 / 10</span></div>
+      <div class="end-stat"><span class="hud-label">BEST WORD</span><span id="end-best" class="hud-value big gold">—</span></div>
+      <div class="end-stat"><span class="hud-label">STREAK</span><span id="end-streak" class="hud-value big">best streak 0</span></div>
+    </div>
+    <ul id="end-words" class="end-words"></ul>
+    <button id="btn-again" class="big-btn">↻ &nbsp;PLAY AGAIN — press ENTER</button>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
