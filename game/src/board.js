@@ -171,9 +171,9 @@ export function useScavenge(round) {
   return got;
 }
 
-/** Rank for the round-end screen, by final score. A perfect run scores ~1500. */
+/** Rank for the round-end screen, by final score. A flawless round scores ~1400-1550. */
 export function rankFor(score, solved) {
-  if (solved >= 10 && score >= 1400) return 'S';
+  if (solved >= 10 && score >= 1300) return 'S';
   if (solved >= 9 && score >= 1100) return 'A';
   if (solved >= 7 && score >= 800) return 'B';
   if (solved >= 5) return 'C';
