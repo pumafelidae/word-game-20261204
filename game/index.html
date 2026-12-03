@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vowel Thief — restore the stolen vowels</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
@@ -21,7 +22,7 @@
       <div class="rule"><b>2 · THE PURSE</b><span>Every vowel costs <b>1 ◈</b> from your purse. Finish a word and the thief refunds them — plus a bonus for long words.</span></div>
       <div class="rule"><b>3 · JAMMED LOCKS</b><span>A wrong vowel is <b>lost</b>, your streak resets, and the lock shakes red. Streaks multiply your points.</span></div>
       <div class="rule"><b>4 · NEVER STUCK</b><span><b>SCAVENGE [S]</b> trades streak (or score) for +2 vowels · <b>HINT [H]</b> reveals a letter for 3 ◈ · a free vowel drips in every 4 correct placements.</span></div>
-      <div class="rule"><b>★ GOAL</b><span>Restore all <b>10 words</b> in the round. Long words pay best. Rank S needs 1600+ points.</span></div>
+      <div class="rule"><b>★ GOAL</b><span>Restore all <b>10 words</b> in the round. Long words pay best. Rank S needs 1400+ points.</span></div>
     </div>
     <button id="btn-start" class="big-btn">▶ &nbsp;START THE HEIST — press ENTER</button>
     <p class="foot">A complete word game in one round · keyboard + mouse · no network, no account</p>
@@ -51,6 +52,7 @@
         <h2 id="solved-count">SOLVED 0 / 10</h2>
         <ul id="solved-list"></ul>
         <p id="best-word" class="best">BEST WORD: —</p>
+        <p id="next-word" class="next">NEXT UP: —</p>
         <div class="purse-note">◈ Each vowel costs 1.<br>Finish a word → refund + bonus.<br>Every 4th correct vowel drips +1 free.</div>
       </aside>
     </div>

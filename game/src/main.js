@@ -32,6 +32,7 @@ function paintHowtoExample() {
 }
 
 function runShot(name) {
+  document.body.classList.add('shot');
   const { round, screen } = stageShot(name, seed);
   paintHowtoExample();
   let painted = 0;

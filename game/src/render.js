@@ -98,6 +98,11 @@ export function renderSolved(round) {
     list.appendChild(li);
   }
   $('best-word').textContent = round.bestWord ? `BEST WORD: ${round.bestWord}` : 'BEST WORD: —';
+  const next = round.finished || round.wordIndex + 1 >= round.words.length
+    ? null : round.words[round.wordIndex + 1];
+  $('next-word').textContent = next
+    ? `NEXT UP: ${next.word.length} letters · ${'_'.repeat(next.word.length)}`
+    : 'NEXT UP: — last word!';
   $('solved-count').textContent = `SOLVED ${round.solved.length} / 10`;
 }
 

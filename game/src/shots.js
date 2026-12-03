@@ -16,12 +16,12 @@ function solveCurrentWord(round, advance = true) {
   if (advance && round.justCompleted) advanceWord(round);
 }
 
-/** Half-fill the current word: place its first two correct vowels, then one wrong one. */
+/** Half-fill the current word: place its first correct vowel, then one wrong one,
+ *  so the frame shows a green lock, an open blank, and a red JAM message. */
 function halfFillWithJam(round) {
   const vowels = vowelsOf(currentWord(round));
   placeVowel(round, vowels[0]);
-  placeVowel(round, vowels[1]);
-  const wrong = ['A', 'E', 'I', 'O', 'U'].find((v) => v !== vowels[2]);
+  const wrong = ['A', 'E', 'I', 'O', 'U'].find((v) => v !== currentWord(round)[round.current.selected]);
   placeVowel(round, wrong);
 }
 
