@@ -82,9 +82,7 @@ export function renderTiles(round) {
     tile.addEventListener('click', () => window.__vowelThief.place(vowel));
     box.appendChild(tile);
   }
-  $('btn-scavenge').textContent = round.streak >= 1
-    ? '⛏ SCAVENGE  (−1 streak → +2 vowels)  [S]'
-    : '⛏ SCAVENGE  (−10 score → +2 vowels)  [S]';
+  $('btn-scavenge').textContent = '⛏ SCAVENGE +2 ◈  [S]';
   $('btn-hint').textContent = `💡 HINT  (−3 vowels)  [H]  ·  purse ${round.purse.count}`;
 }
 
@@ -103,7 +101,8 @@ export function renderSolved(round) {
   $('next-word').textContent = next
     ? `NEXT UP: ${next.word.length} letters · ${'_'.repeat(next.word.length)}`
     : 'NEXT UP: — last word!';
-  $('solved-count').textContent = `SOLVED ${round.solved.length} / 10`;
+  $('solved-count').textContent = 'RESTORED WORDS';
+  $('run-stats').textContent = `VOWELS SPENT ${round.vowelsSpent} · SOLVED ${round.solved.length}/10`;
 }
 
 /** Paint the feedback banner after every move: green lock, red jam, gold refund. */

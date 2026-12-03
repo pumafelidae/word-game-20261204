@@ -4,7 +4,7 @@
 // long after the seed shuffle.
 import { dealRound, skeletonOf, vowelsOf, blankCount } from './words.js';
 import {
-  createPurse, spendVowel, noteCorrectPlacement, refundWord, scavenge, payHint,
+  createPurse, spendVowel, noteCorrectPlacement, refundWord, scavenge, payHint, HINT_COST,
 } from './purse.js';
 
 export const POINTS_PER_VOWEL = 10;
@@ -21,6 +21,7 @@ export function createRound(seed) {
     score: 0,
     streak: 0,
     bestStreak: 0,
+    vowelsSpent: 0,
     solved: [],
     bestWord: null,
     purse: createPurse(),
@@ -85,6 +86,7 @@ export function placeVowel(round, vowel) {
     round.messageKind = 'bad';
     return 'no-purse';
   }
+  round.vowelsSpent += 1;
   const slot = cur.selected;
   const wanted = cur.entry.word[slot];
   round.jammed = false;
@@ -156,6 +158,7 @@ export function useHint(round) {
   cur.filled[slot] = true;
   cur.placed[slot] = cur.entry.word[slot];
   cur.vowelsUsed += 1;
+  round.vowelsSpent += HINT_COST;
   round.message = `HINT reveals ${cur.entry.word[slot]} — free, no streak change.`;
   round.messageKind = 'info';
   if (cur.filled.every(Boolean)) completeWord(round);
