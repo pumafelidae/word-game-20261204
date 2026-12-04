@@ -88,6 +88,7 @@ function runGame() {
     get round() { return round; },
     get screen() { return screen; },
     place(vowel) {
+      if (screen !== SCREEN_PLAY) return;
       const result = placeVowel(round, vowel);
       if (result === 'correct') sounds.lock();
       else if (result === 'wrong') sounds.jam();
