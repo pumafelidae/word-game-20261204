@@ -131,10 +131,14 @@ function completeWord(round) {
   round.justCompleted = { word, gained, refunded };
 }
 
-/** Move past the celebrating word: next word, or the round end when words run out. */
+/** Move past the celebrating word: next word, or the round end when words run out.
+ *  The completion banner is cleared so the next word shows the play prompt
+ *  instead of the previous word's message. */
 export function advanceWord(round) {
   if (!round.justCompleted) return;
   round.justCompleted = null;
+  round.message = '';
+  round.messageKind = 'info';
   round.wordIndex += 1;
   if (round.wordIndex >= round.words.length) {
     round.finished = true;
