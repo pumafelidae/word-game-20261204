@@ -101,33 +101,40 @@ function runGame() {
     },
   };
 
+  /** HINT and SCAVENGE, shared by keyboard and buttons so both paths behave
+   *  the same: a hint that completes a word must arm the same 1600 ms
+   *  celebrate timer the keyboard path arms, or the celebration never advances. */
+  function doHint() {
+    if (screen !== SCREEN_PLAY) return;
+    if (useHint(round)) sounds.click();
+    if (round.justCompleted) {
+      clearTimeout(celebrateTimer);
+      celebrateTimer = setTimeout(() => { advanceWord(round); if (round.finished) endRound(); else repaint(); }, 1600);
+    }
+    repaint();
+  }
+
+  function doScavenge() {
+    if (screen !== SCREEN_PLAY) return;
+    useScavenge(round);
+    sounds.click();
+    repaint();
+  }
+
   const input = createInput({
     place: (vowel) => window.__vowelThief.place(vowel),
     nextBlank: () => { if (screen === SCREEN_PLAY) { selectNextBlank(round); repaint(); } },
     prevBlank: () => { if (screen === SCREEN_PLAY) { selectPrevBlank(round); repaint(); } },
-    hint: () => {
-      if (screen !== SCREEN_PLAY) return;
-      if (useHint(round)) sounds.click();
-      if (round.justCompleted) {
-        clearTimeout(celebrateTimer);
-        celebrateTimer = setTimeout(() => { advanceWord(round); if (round.finished) endRound(); else repaint(); }, 1600);
-      }
-      repaint();
-    },
-    scavenge: () => {
-      if (screen !== SCREEN_PLAY) return;
-      useScavenge(round);
-      sounds.click();
-      repaint();
-    },
+    hint: doHint,
+    scavenge: doScavenge,
     confirm: () => {
       if (screen === SCREEN_HOWTO || screen === SCREEN_END) startRound();
     },
   });
   wireButtons({
     confirm: () => { if (screen === SCREEN_HOWTO || screen === SCREEN_END) startRound(); },
-    hint: () => { if (screen === SCREEN_PLAY) { useHint(round); repaint(); } },
-    scavenge: () => { if (screen === SCREEN_PLAY) { useScavenge(round); repaint(); } },
+    hint: doHint,
+    scavenge: doScavenge,
   });
 
   paintHowtoExample();
