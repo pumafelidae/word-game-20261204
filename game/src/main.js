@@ -2,7 +2,8 @@
 // how-to-play title, the round itself, and the round end. ?shot=howto|play|
 // complete|end (with &seed=N) stages that scene instead of running the game,
 // paints it twice and sets window.__shotReady for a screenshot.
-// ?seed=N fixes the dealt round; without it the round is dealt at random.
+// ?seed=N deals that round first (PLAY AGAIN re-deals at random); without it
+// every round is dealt at random.
 import { createRound, placeVowel, useHint, useScavenge, selectNextBlank, selectPrevBlank, advanceWord } from './board.js';
 import { renderPlay, renderEnd, showScreen, SCREEN_HOWTO, SCREEN_PLAY, SCREEN_END } from './render.js';
 import { createInput, wireButtons } from './input.js';
@@ -58,6 +59,7 @@ function runGame() {
   let round = createRound(seed);
   let screen = SCREEN_HOWTO;
   let celebrateTimer = 0;
+  let seedUsed = false;
 
   function repaint() {
     if (screen === SCREEN_PLAY) renderPlay(round);
@@ -66,7 +68,11 @@ function runGame() {
   }
 
   function startRound() {
-    round = createRound(Math.floor(Math.random() * 4294967296));
+    // The first start honors ?seed=N when one was given (the dealt round is
+    // the seeded one); PLAY AGAIN always re-deals at random.
+    const roundSeed = !seedUsed && Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() * 4294967296);
+    seedUsed = true;
+    round = createRound(roundSeed);
     screen = SCREEN_PLAY;
     announce('Playing. Restore the stolen vowels.');
     repaint();
