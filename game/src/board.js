@@ -159,7 +159,7 @@ export function useHint(round) {
   cur.placed[slot] = cur.entry.word[slot];
   cur.vowelsUsed += 1;
   round.vowelsSpent += HINT_COST;
-  round.message = `HINT reveals ${cur.entry.word[slot]} — free, no streak change.`;
+  round.message = `HINT reveals ${cur.entry.word[slot]} — 3 vowels, no streak change.`;
   round.messageKind = 'info';
   if (cur.filled.every(Boolean)) completeWord(round);
   else selectNextBlank(round);
